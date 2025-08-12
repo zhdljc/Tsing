@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Server</title>
+    <!-- Link to CSS stylesheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>File Repository</h1>
+    <!-- Upload button -->
+    <a href="/upload" class="btn">Upload File</a>
+
+    <!-- File listing section -->
+    <div class="file-list">
+        {% for file in files %}
+        <div class="file-item">
+            <span>{{ file.name }}</span>
+            <!-- Download button with token protection indicator -->
+            {% if file.protected %}
+            <a href="/download/{{ file.name }}?token=YOUR_TOKEN" class="btn protected">Download</a>
+            {% else %}
+            <a href="/download/{{ file.name }}" class="btn">Download</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>

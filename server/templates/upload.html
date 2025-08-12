@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload File</title>
+    <!-- Link to CSS stylesheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Upload File</h1>
+    <!-- File upload form -->
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <!-- File selection field -->
+        <div class="form-group">
+            <label for="file">Select file:</label>
+            <input type="file" name="file" required>
+        </div>
+
+        <!-- Visibility toggle -->
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="visible" checked>
+                Visible in listing
+            </label>
+        </div>
+
+        <!-- Protection toggle -->
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="protected">
+                Require token for download
+            </label>
+        </div>
+
+        <!-- Token input (conditionally shown) -->
+        <div class="form-group" id="token-group" style="display:none">
+            <label for="token">Download Token:</label>
+            <input type="text" name="token" placeholder="Enter secret token">
+        </div>
+
+        <!-- Submit button -->
+        <button type="submit" class="btn">Upload</button>
+    </form>
+</div>
+
+<!-- JavaScript for dynamic form behavior -->
+<script>
+    // Toggle token field visibility based on protection checkbox
+    document.querySelector('input[name="protected"]').addEventListener('change', function(e) {
+        document.getElementById('token-group').style.display = e.target.checked ? 'block' : 'none';
+    });
+</script>
+</body>
+</html>

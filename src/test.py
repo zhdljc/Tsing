@@ -1194,6 +1194,8 @@ class Tsin:
 
             if self.player.third_person:
                 camera_offset = (
+
+
                     -look_dir[0] * self.player.camera_distance,
                     -look_dir[1] * self.player.camera_distance + 2.0,
                     -look_dir[2] * self.player.camera_distance
